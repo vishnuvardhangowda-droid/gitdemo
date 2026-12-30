@@ -1,0 +1,38 @@
+name: Java CI Pipeline
+
+# Trigger pipeline on push and pull requests
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+
+    # GitHub provides an Ubuntu machine
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Download source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Java 17
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Step 3: Build Java application
+      - name: Maven Build
+        run: mvn -B clean verify
+
+      # Step 4: Run Java application
+      - name: Run Java Application
+        run: java -cp target/classes HelloApp
